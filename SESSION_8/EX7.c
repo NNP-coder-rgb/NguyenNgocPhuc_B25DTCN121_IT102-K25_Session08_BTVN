@@ -1,21 +1,31 @@
 #include <stdio.h>
 
-int main(){
-    int a[101];
-    int n,i;
-    printf("so phan tu ban muon nhap la: ");
+int main() {
+    int n, i, num;
+    
+    printf("Nhap so phan tu cua mang: ");
     scanf("%d", &n);
-    do{
-        for(int i = 0; i < n; i++){
-            printf("Nhap phan tu thu %d:",i+1);
-            scanf("%d",&a[i]);
+    
+    int a[n];
+    
+    for(i = 0; i < n; i++) {
+        do {
+            printf("arr[%d] = ", i);
+            scanf("%d", &num);
+            
+            if(num % 2 == 0) {
+                printf("So vua nhap khong phai so le. Vui long nhap lai!\n");
+            }
+        } while(num % 2 == 0);
         
-        if(a[i] % 2 == 0){
-            printf("Nhap lai phan tu thu %d:",i+1);
-            scanf("%d",&a[i]);
-        }
-        }
-        
-    }while(a[i] % 2 == 1);
+        a[i] = num;
+    }
+    
+    printf("Mang da nhap: ");
+    for(i = 0; i < n; i++) {
+        printf("arr[%d] = %d    ",i, a[i]);
+    }
+    printf("\n");
+    
     return 0;
 }
